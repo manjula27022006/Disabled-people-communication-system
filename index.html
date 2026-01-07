@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differently Abled Assistive System</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#eef2f7}
+.section{display:none;padding:16px;min-height:100vh}
+.active{display:block}
+
+nav{display:flex;flex-wrap:wrap;position:sticky;top:0;background:#111;z-index:10}
+nav button{flex:1;border:none;padding:12px;background:#111;color:#fff;font-size:14px}
+nav button:hover{background:#333}
+
+.big-btn{width:100%;padding:14px;font-size:18px;margin:8px 0}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;font-size:16px}
+
+.login{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff}
+.lang{background:#6a1b9a;color:#fff}
+.stt{background:#fff9c4}
+.tts{background:#e3f2fd}
+.phrase{background:#ede7f6}
+.govt{background:#e8f5e9}
+.ngo{background:#f3e5f5}
+.reminder{background:#e1f5fe}
+.order{background:#fff3e0}
+.emergency{background:#ffebee}
+.profile{background:#eceff1}
+
+.flash{animation:flash 1s infinite}
+@keyframes flash{0%{background:red}50%{background:white}100%{background:red}}
+
+.card{background:#fff;padding:12px;margin:10px 0;border-radius:6px}
+a{text-decoration:none;color:#1565c0}
+</style>
+</head>
+
+<body>
+
+<section id="login" class="section active login">
+<h2>Login</h2>
+<input placeholder="Username">
+<button class="big-btn" onclick="openSec('lang')">Login</button>
+</section>
+
+<section id="lang" class="section lang">
+<h2>Select Language</h2>
+<select>
+<option>English</option>
+<option>Tamil</option>
+<option>Hindi</option>
+</select>
+<button class="big-btn" onclick="startApp()">Continue</button>
+</section>
+
+<nav id="nav" style="display:none">
+<button onclick="openSec('stt')">STT</button>
+<button onclick="openSec('tts')">TTS</button>
+<button onclick="openSec('phrase')">Phrases</button>
+<button onclick="openSec('govt')">Schemes</button>
+<button onclick="openSec('ngo')">NGO</button>
+<button onclick="openSec('reminder')">Reminder</button>
+<button onclick="openSec('order')">Order Med</button>
+<button onclick="openSec('emergency')">Emergency</button>
+<button onclick="openSec('profile')">Profile</button>
+<button onclick="speakMenu()">🔊 Menu</button>
+</nav>
+
+<section id="stt" class="section stt">
+<h3>Speech to Text</h3>
+<button class="big-btn" onclick="startSTT()">Start</button>
+<textarea id="sttOut"></textarea>
+</section>
+
+<section id="tts" class="section tts">
+<h3>Text to Speech</h3>
+<textarea id="ttsText"></textarea>
+<button class="big-btn" onclick="speak(ttsText.value)">Speak</button>
+</section>
+
+<section id="phrase" class="section phrase">
+<h3>Auto Speak Phrases</h3>
+<button class="big-btn" onclick="speak('Help me')">Help</button>
+<button class="big-btn" onclick="speak('I need water')">Water</button>
+<button class="big-btn" onclick="speak('Call a doctor')">Doctor</button>
+<button class="big-btn" onclick="speak('Emergency please')">Emergency</button>
+<button class="big-btn" onclick="speak('Call my family')">Family</button>
+</section>
+
+<section id="govt" class="section govt">
+<h3>Government Schemes (15)</h3>
+<div class="card"><b>Disability Pension</b><br>Eligibility: 40% disability<br><a href="https://www.india.gov.in" target="_blank">Apply</a></div>
+<div class="card"><b>UDID Card</b><br><a href="https://www.swavlambancard.gov.in" target="_blank">Apply</a></div>
+<div class="card"><b>ADIP Scheme</b><br><a href="https://socialjustice.gov.in" target="_blank">Details</a></div>
+<div class="card"><b>Free Bus Pass</b></div>
+<div class="card"><b>National Scholarship</b></div>
+<div class="card"><b>NHFDC Loan</b></div>
+<div class="card"><b>Skill India PwD</b></div>
+<div class="card"><b>Marriage Assistance</b></div>
+<div class="card"><b>Housing Scheme</b></div>
+<div class="card"><b>Insurance Scheme</b></div>
+<div class="card"><b>Travel Concession</b></div>
+<div class="card"><b>Assistive Devices</b></div>
+<div class="card"><b>Higher Education Aid</b></div>
+<div class="card"><b>Employment Reservation</b></div>
+<div class="card"><b>Health Support Scheme</b></div>
+</section>
+
+<section id="ngo" class="section ngo">
+<h3>NGO Directory</h3>
+<div class="card"><b>NAB (Blind)</b><br><a href="tel:+912222345678">Call</a></div>
+<div class="card"><b>Deaf Foundation</b><br><a href="tel:+918888888888">Call</a></div>
+<div class="card"><b>Enable India</b></div>
+<div class="card"><b>Amar Seva Sangam</b></div>
+<div class="card"><b>Sense India</b></div>
+</section>
+
+<section id="reminder" class="section reminder">
+<h3>Medicine Reminder</h3>
+<input id="medName" placeholder="Medicine Name">
+<input type="time" id="medTime">
+<button class="big-btn" onclick="setReminder()">Set Reminder</button>
+</section>
+
+<section id="order" class="section order">
+<h3>Order Medicine</h3>
+<button class="big-btn" onclick="go('https://www.1mg.com')">1mg</button>
+<button class="big-btn" onclick="go('https://pharmeasy.in')">PharmEasy</button>
+<button class="big-btn" onclick="go('https://www.apollopharmacy.in')">Apollo</button>
+</section>
+
+<section id="emergency" class="section emergency">
+<h3>Emergency</h3>
+<input id="emg" placeholder="Emergency Number">
+<button class="big-btn" onclick="saveEmg()">Save</button>
+<button class="big-btn flash" onclick="callEmg()">Call</button>
+</section>
+
+<section id="profile" class="section profile">
+<h3>User Profile</h3>
+<input placeholder="Name">
+<select>
+<option>Blind</option>
+<option>Deaf</option>
+<option>Speech Impaired</option>
+<option>Physical Disability</option>
+</select>
+</section>
+
+<script>
+function hideAll(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'))}
+function openSec(id){hideAll();document.getElementById(id).classList.add('active')}
+function startApp(){document.getElementById('nav').style.display='flex';openSec('stt');speak('Welcome to the assistive system')}
+function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+function speakMenu(){speak("Available modules are Speech to Text, Text to Speech, Auto Speak Phrases, Government Schemes, NGO Directory, Medicine Reminder, Order Medicine, Emergency and Profile")}
+function startSTT(){
+let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+r.lang='en-IN';r.onresult=e=>sttOut.value=e.results[0][0].transcript;r.start();
+}
+function go(u){window.open(u,'_blank')}
+function saveEmg(){localStorage.emg=emg.value;alert("Saved")}
+function callEmg(){location.href="tel:"+localStorage.emg}
+function setReminder(){
+if(Notification.permission!=="granted")Notification.requestPermission();
+let t=medTime.value.split(":");
+let now=new Date(),rem=new Date();
+rem.setHours(t[0],t[1],0);
+let diff=rem-now;if(diff<0)diff+=86400000;
+setTimeout(()=>{
+new Notification("Medicine Reminder",{body:medName.value});
+speak("Time to take your medicine");
+},diff);
+alert("Reminder Set");
+}
+</script>
+
+</body>
+</html>
